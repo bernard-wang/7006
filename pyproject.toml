@@ -1,6 +1,10 @@
 
 # Linter tools #################################################################
 
+[tool.black]
+line-length = 88
+target-version = ['py311']  # 可选，指定 Python 版本
+
 [tool.isort]
 src_paths = ["sign_language_site", "test"]
 extra_standard_library = ["typing_extensions"]

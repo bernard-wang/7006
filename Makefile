@@ -5,7 +5,7 @@ VENV_DIR := venv
 VENV_BIN := $(VENV_DIR)/bin
 VENV_PY := $(VENV_BIN)/python
 # Use venv python if present, otherwise system python
-PY := $(if $(wildcard $(VENV_PY)),$(VENV_PY),python)
+PY := $(if $(wildcard $(VENV_PY)),$(VENV_PY),python3.11)
 REQUIREMENTS := $(if $(wildcard requirements-$(ENV).txt),requirements-$(ENV).txt,requirements.txt)
 
 BLACK := $(if $(wildcard $(VENV_BIN)/black),$(VENV_BIN)/black,black)

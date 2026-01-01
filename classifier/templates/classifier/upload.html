@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Sign Language Upload</title>
+  </head>
+  <body>
+    <h1>Upload a video for sign-language prediction</h1>
+    <form id="upload-form" enctype="multipart/form-data">
+      <input type="file" name="video" id="video-input" accept="video/*" required />
+      <button type="submit">Upload</button>
+    </form>
+
+    <div id="result" style="margin-top:1rem"></div>
+    <div id="preview-wrap" style="margin-top:1rem">
+      <video id="video-preview" controls style="max-width:100%; display:none;"></video>
+    </div>
+
+    <script>
+      const form = document.getElementById('upload-form');
+      const result = document.getElementById('result');
+
+      const preview = document.getElementById('video-preview');
+      let currentPreviewUrl = null;
+
+      const showPreviewForFile = (file) => {
+        if (currentPreviewUrl) {
+          URL.revokeObjectURL(currentPreviewUrl);
+          currentPreviewUrl = null;
+        }
+        const url = URL.createObjectURL(file);
+        currentPreviewUrl = url;
+        preview.src = url;
+        preview.style.display = 'block';
+      };
+
+      document.getElementById('video-input').addEventListener('change', (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (f) showPreviewForFile(f);
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        result.textContent = 'Uploading...';
+        const input = document.getElementById('video-input');
+        if (!input.files || input.files.length === 0) {
+          result.textContent = 'No file selected';
+          return;
+        }
+        const file = input.files[0];
+        const fd = new FormData();
+        fd.append('video', file);
+
+        try {
+          const resp = await fetch('/api/upload/', {
+            method: 'POST',
+            body: fd,
+          });
+          const data = await resp.json();
+          if (data.status === 'success') {
+            result.textContent = 'Prediction: ' + data.prediction;
+            // ensure preview is visible after successful upload
+            if (file) showPreviewForFile(file);
+          } else {
+            result.textContent = 'Error: ' + (data.message || JSON.stringify(data));
+          }
+        } catch (err) {
+          result.textContent = 'Upload failed: ' + err;
+        }
+      });
+    </script>
+  </body>
+ </html>
