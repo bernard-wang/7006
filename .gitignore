@@ -16,6 +16,7 @@ coverage.xml
 .mypy_cache
 .additional_ci_files
 .lintrunner.private.toml
+.ruff_cache/
 /.extracted_scripts/
 **/.pytorch_specified_test_cases.csv
 **/.pytorch-disabled-tests.json
@@ -308,3 +309,6 @@ CLAUDE.local.md
 /debug_*.py
 CLAUDE_CONTEXT/
 /.claude/settings.local.json
+
+# Django stuff
+*.sqlite3

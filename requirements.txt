@@ -11,5 +11,6 @@
 black
 ruff
 isort
+mbake
 mypy
 pre-commit
